@@ -2,7 +2,7 @@
 
 Data, AI and technology consulting, Denver. MBA expected June 2027.
 
-I take a real business problem, test which AI can solve it, and put it to work. This is my website and some of the work behind it.
+I have 6+ years in data analytics, supply chain and IT. I find what the data is saying and get it acted on. This is my website and some of the work behind it.
 
 | Folder | What's in it |
 | --- | --- |
