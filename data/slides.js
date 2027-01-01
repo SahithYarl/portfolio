@@ -1,0 +1,66 @@
+/* The slide decks. Each one's pictures and its PDF are in slides/<name>, and
+   the titles below show under the slides, in order. A project shows its deck
+   with { kind: "slides", deck: "<name>" } in data/projects.js. */
+window.DECKS = {
+  "colorado-ai": [
+    "From approved AI to measured value",
+    "Summary",
+    "Where the state stands",
+    "What's in the way",
+    "Five reasons AI might fail to scale",
+    "How many people use it",
+    "What the pilot measured",
+    "The 154 approved tools",
+    "A new law and a smaller budget",
+    "What wider use could be worth",
+    "Three ways forward",
+    "Four moves",
+    "The roadmap",
+    "Five risks",
+    "Sources"
+  ],
+  "accesswild": [
+    "AccessWild Colorado",
+    "Our mission",
+    "Why the wilderness",
+    "Bias and microaggressions",
+    "Does diversity training work?",
+    "The numbers",
+    "Little Big program",
+    "Get Outdoors challenge",
+    "Economic barriers",
+    "Priced out",
+    "Who takes part",
+    "What the barriers do",
+    "Recreational schools",
+    "Cutting the cost",
+    "Career pipelines",
+    "The problem",
+    "The fellowship",
+    "Goals and who can apply",
+    "Implementation",
+    "Targets",
+    "Conclusion",
+    "Appendix: outside pressures",
+    "Appendix: a mentoring example",
+    "Appendix: Denver area schools",
+    "Appendix: buses",
+    "Appendix: mountain education",
+    "Appendix: school staffing",
+    "Appendix: bargaining on price",
+    "Appendix: sponsorship",
+    "Appendix: certifications",
+    "Appendix: mentorship partners",
+    "Appendix: fellowship curriculum",
+    "Appendix: an example fellow",
+    "Appendix: fellowship budget",
+    "Appendix: more on the problem",
+    "Appendix: who it's for"
+  ],
+  "nonprofit-roadmap": [
+    "Volunteer sign-up, from interest to ready",
+    "Partnerships",
+    "Sectors, scored",
+    "Three-year roadmap"
+  ]
+};
