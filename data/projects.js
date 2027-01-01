@@ -1,5 +1,5 @@
 /* The projects, in the order they show. Case competitions are at the end of
-   this file, and StoreDesk has its own. To add a project, copy a whole { ... } block, change the words and
+   this file. To add a project, copy a whole { ... } block, change the words and
    save. Its card and its page follow.
 
    id       short name for the link, letters and dashes only
@@ -46,6 +46,54 @@ window.PROJECTS = [
     blocks: [
       { kind: "slides", deck: "nonprofit-roadmap", small: "Our team's slides, without contact details." }
     ]
+  },
+  {
+    id: "hostess",
+    title: "What was Hostess worth?",
+    type: "Finance",
+    short: "Valued at $1.08 billion.",
+    kind: "MBA team case, with a week on Wall Street, August 2026",
+    problem: "A buyer's model promised a 28.8% yearly return on Hostess. The company went bankrupt again.",
+    label: "What we did",
+    did: "Found the flaws in that model, valued the business, and chose which of its debt to buy.",
+    result: "Worth about $1.08 billion without its union and pension costs. We'd buy the third-lien loan at 8% of face value.",
+    shows: "Valuation, comparing companies, risk",
+    blocks: [
+      { kind: "bars", items: [
+        { label: "Hostess, best operating margin (EBITDA) 2006-08", value: 1.3, show: "1.3%", on: true },
+        { label: "Flowers Foods", value: 10.6, show: "10.6%" },
+        { label: "Grupo Bimbo", value: 12.2, show: "12.2%" },
+        { label: "Sara Lee", value: 12.8, show: "12.8%" }
+      ], max: 12.8 },
+      { kind: "fold", title: "What the buyer's model got wrong", blocks: [
+        { kind: "list", title: "Six flaws", items: [
+          "It left out a $1 billion pension liability.",
+          "It turned falling sales into growth, with nothing to support it.",
+          "It counted all $110M of union savings as profit.",
+          "It raised margins from 0.8% to 6%, with the same work rules.",
+          "It assumed a sale at 7 times earnings, when Bimbo traded at 5.9.",
+          "It had no downside case."
+        ] }
+      ] },
+      { kind: "fold", title: "How we got to $1.08 billion", blocks: [
+        { kind: "text", text: "Sales of $2.76 billion, cut 60% for further decline, leave about $1.66 billion. A 10% margin gives $166 million, and 6.5 times that is $1.08 billion. After $75 million to restructure, about $1 billion is left for lenders and owners." }
+      ] },
+      { kind: "fold", title: "The week in New York", blocks: [
+        { kind: "text", text: "Part of the course An Organized Walk Down Wall Street. The itinerary covered 11 sessions with banks, investors and the New York Stock Exchange, including Bessemer Trust, GLC Advisors, Bank of America, Silver Point Capital and UBS." }
+      ] }
+    ]
+  },
+  {
+    id: "insights-to-innovation",
+    title: "Crave, a meal-replacement bar",
+    type: "Product",
+    short: "From interviews to prototype.",
+    kind: "Insights to Innovation, MBA team project, fall 2026",
+    problem: "Busy, health-conscious professionals need a quick meal that's good for them.",
+    label: "What we did",
+    did: "Interviewed consumers, then built a persona, a journey map, a concept and a prototype.",
+    result: "A high-protein meal-replacement bar, with the concept refined from feedback.",
+    shows: "Consumer research, journey mapping, prototyping"
   },
   {
     id: "campus-it",
@@ -185,7 +233,7 @@ window.COMPETITIONS = [
    links: #consulting opens the home page with these projects, and
    #projects-consulting opens the list alone. */
 window.VIEWS = [
-  { id: "consulting", label: "Consulting", projects: ["faster-approvals", "growth-plan", "campus-it", "colorado-ai", "data-center-power", "menu-launch"] },
-  { id: "ai-product", label: "AI product", projects: ["colorado-ai", "data-center-power", "faster-approvals", "campus-it", "growth-plan", "stock-tracker"] },
-  { id: "data", label: "Data", projects: ["data-center-power", "faster-approvals", "stock-tracker"] }
+  { id: "consulting", label: "Consulting", projects: ["faster-approvals", "growth-plan", "hostess", "insights-to-innovation", "campus-it", "colorado-ai", "data-center-power", "menu-launch"] },
+  { id: "ai-product", label: "AI product", projects: ["colorado-ai", "insights-to-innovation", "data-center-power", "faster-approvals", "campus-it", "growth-plan", "stock-tracker"] },
+  { id: "data", label: "Data", projects: ["data-center-power", "hostess", "faster-approvals", "stock-tracker"] }
 ];

@@ -2,8 +2,8 @@
    those files, not this one. */
 (function (root) {
   "use strict";
-  var P = root.PROFILE, M = root.MODELS, T = root.TOOLS, S = root.STOREDESK, V = root.VIEWS, WORK = root.PROJECTS, WON = root.COMPETITIONS, DECKS = root.DECKS,
-    ALL = WORK.concat(WON.filter(function (p) { return p.id; }), S); /* every page, in order */
+  var P = root.PROFILE, V = root.VIEWS, WORK = root.PROJECTS, WON = root.COMPETITIONS, DECKS = root.DECKS,
+    ALL = WORK.concat(WON.filter(function (p) { return p.id; })); /* every page, in order */
 
   /* ---- words ---- */
   function esc(t) {
@@ -66,41 +66,6 @@
     return '<div class="block">' + (b.title ? "<h3>" + esc(b.title) + "</h3>" : "") + draw[b.kind](b) + small(b.small) + links(b.links) + "</div>";
   }
 
-  /* ---- StoreDesk ---- */
-  function models() {
-    var anyRan = M.list.some(function (m) { return m.asked > 0; });
-    var list = anyRan ? M.list.slice().sort(function (a, b) {
-      return (b.asked > 0 ? b.right / b.asked : -1) - (a.asked > 0 ? a.right / a.asked : -1);
-    }) : M.list;
-    return '<table class="models"><thead><tr><th>Model</th><th>Why it\'s here</th><th>1,000 questions cost</th><th>Score</th></tr></thead><tbody>' +
-      each(list, function (m) {
-        return "<tr" + (m.live ? ' class="on"' : "") + '><th scope="row">' + esc(m.name) + " <span>" + esc(m.maker) + (m.live ? ", live now" : "") + "</span></th><td>" + esc(m.why) +
-          '</td><td data-k="1,000 questions cost">' + dollars(m.cost) + '</td><td data-k="Score">' +
-          (m.asked > 0 ? "<strong>" + m.right + " of " + m.asked + "</strong>" + (m.note ? "<br>" + esc(m.note) : "") : "Testing") + "</td></tr>";
-      }) + "</tbody></table>" +
-      small((anyRan ? "" : "**Testing under way.** No model has a score yet. ") + "Each one gets " + M.firstRound + " questions first, then the best two get all " + M.questions +
-        ". Code marks the answers, not another AI. Code also does the sums behind them, and those matched " + (M.sums.right === M.sums.of ? "all " + M.sums.of : M.sums.right + " of " + M.sums.of) +
-        " right answers. Cost is Cloudflare's price on " + M.updated + ", for a typical question.") +
-      "<h3>Built with</h3><ul>" + each(T, function (t) { return "<li><strong>" + esc(t[0]) + "</strong> " + esc(t[1]) + "</li>"; }) + "</ul>";
-  }
-  function tool() {
-    return '<form class="tool" id="tool"><div class="inputs">' +
-      '<label>You pay <span>$<input id="cost" type="number" inputmode="decimal" min="0.01" step="0.01" value="4.90"></span></label>' +
-      '<label>You charge <span>$<input id="price" type="number" inputmode="decimal" min="0.01" step="0.01" value="6.99"></span></label>' +
-      '<label>Sold a week <span><input id="units" type="number" inputmode="numeric" min="0" step="1" value="85"></span></label>' +
-      '<label class="wide">The supplier raises the price by <b id="rise-now">8%</b><input id="rise" type="range" min="0" max="30" step="1" value="8"></label>' +
-      '</div><div id="answer" aria-live="polite">' + marginHtml(margin({ cost: 4.9, price: 6.99, rise: 8, units: 85 })) + '</div><p class="small">Made-up numbers. Change them to your own.</p></form>';
-  }
-  function storedesk() {
-    return '<div class="in case desk">' + head(S) + '<div class="split"><div class="left">' + rows(S) + '<div class="test"><p class="small">One test question</p><p class="ask">' + esc(S.test.asks) +
-      "</p><p><strong>Right answer:</strong> " + esc(S.test.right) + "</p>" + small(S.test.note) + "</div></div><div>" + picture(S.picture) + links(S.links) + '</div></div><div class="folds">' +
-      fold(S.modelsTitle, models()) +
-      fold(S.toolTitle, "<p>" + esc(S.toolLine) + "</p>" + tool() + links(S.toolSource)) +
-      fold(S.caseTitle, facts(S.facts)) +
-      fold(S.answersTitle, each(S.answers, function (a) { return "<div><h3>" + esc(a[0]) + "</h3><p>" + esc(a[1]) + "</p></div>"; })) +
-      "</div>" + after(S) + "</div>";
-  }
-
   /* ---- pages ---- */
   function find(id) { return ALL.filter(function (p) { return p.id === id; })[0]; }
   function view(id) { return V.filter(function (v) { return v.id === id; })[0]; }
@@ -131,7 +96,7 @@
         return "<li><p><strong>" + esc(b[0]) + "</strong><span>, </span><em>" + esc(b[1]) + "</em></p><p>" + esc(b[2]) + "</p></li>";
       }) + '</ul></section><div class="lists">' + each(P.lists, function (l) { return "<section><h3>" + esc(l[0]) + "</h3>" + items(l[1]) + "</section>"; }) +
       '</div></div></div></section><div class="band grey"><div class="in far"><section><h2>Projects</h2>' + tiles(pick(v)) + "</section><section><h2>Case competitions</h2>" + tiles(WON, "pair") +
-      "</section><section><h2>StoreDesk</h2>" + tiles([S], "solo") + "</section></div></div>";
+      "</section></div></div>";
   }
   function projects(v) {
     return '<div class="band grey"><div class="in"><h1 tabindex="-1">Projects</h1><nav class="chips" aria-label="Show projects for">' + each([{ id: "", label: "All" }].concat(V), function (c) {
@@ -153,42 +118,11 @@
     var p = find(id), v = view(id.replace(/^projects-/, ""));
     if (isList(id)) return { title: "Projects", html: projects(v) };
     if (id === "competitions") return { title: "Case competitions", html: competitions() };
-    if (p) return { title: p.title, html: '<div class="band">' + (p === S ? storedesk() : project(p)) + "</div>" };
+    if (p) return { title: p.title, html: '<div class="band">' + project(p) + "</div>" };
     return { title: "", html: home(v) };
   }
 
-  /* ---- the margin tool: all money in cents ---- */
-  function margin(inp) {
-    var cost = Math.round(inp.cost * 100), price = Math.round(inp.price * 100), rise = +inp.rise, units = Math.round(inp.units);
-    if (!(cost > 0 && price > 0 && rise >= 0 && rise <= 100 && units >= 0) || cost > 1e7 || price > 1e7 || units > 1e6) return null;
-    var now = Math.round(cost * (100 + rise) / 100), a = price - cost, b = price - now;
-    return {
-      cost: cost, price: price, rise: rise, units: units, newCost: now, before: a, after: b,
-      beforePct: a / price * 100, afterPct: b / price * 100, week: (a - b) * units,
-      keep: a > 0 ? Math.ceil(now * price / cost - 1e-9) : null
-    };
-  }
-  function pct(n) { return n.toFixed(1) + "%"; }
-  function marginHtml(m) {
-    if (!m) return "<p>Put an amount above zero in each box.</p>";
-    var width = function (n) { return Math.max(0, Math.min(100, n)).toFixed(1); };
-    var say = m.before <= 0 ? "You already sell this for no more than it costs you."
-      : m.after <= 0 ? "You'd now lose money on every one you sell."
-      : m.week === 0 ? "No change."
-      : "That's <b>" + money(m.week) + "</b> less profit a week.";
-    return '<div class="bars two"><div><span>Kept from each dollar before <strong>' + pct(m.beforePct) + '</strong></span><i style="width:' + width(m.beforePct) +
-      '%"></i></div><div class="on"><span>After <strong>' + pct(m.afterPct) + '</strong></span><i style="width:' + width(m.afterPct) + '%"></i></div></div>' +
-      '<p class="say">' + say + (m.keep && m.keep > m.price ? " To keep the same margin, charge <b>" + money(m.keep) + "</b>." : "") + "</p>" +
-      "<details><summary>Show the math</summary><div><ul>" +
-      "<li>New cost: " + money(m.cost) + " plus " + m.rise + "% is " + money(m.newCost) + "</li>" +
-      "<li>Profit on each: " + money(m.price) + " minus " + money(m.newCost) + " is " + money(m.after) + "</li>" +
-      "<li>Before the rise: " + money(m.price) + " minus " + money(m.cost) + " was " + money(m.before) + "</li>" +
-      "<li>A week: " + money(m.before - m.after) + " less on each, times " + m.units.toLocaleString("en-US") + " sold, is " + money(m.week) + "</li>" +
-      (m.keep ? "<li>Same margin: " + money(m.price) + " times " + money(m.newCost) + ", divided by " + money(m.cost) + ", is " + money(m.keep) + ", rounded up</li>" : "") +
-      "</ul></div></details>";
-  }
-
-  var site = { page: page, end: end, models: models, margin: margin, marginHtml: marginHtml };
+  var site = { page: page, end: end };
   if (typeof module !== "undefined" && module.exports) { module.exports = site; return; }
 
   /* ---- putting it on the page ---- */
@@ -243,14 +177,6 @@
       show(h);
     }
   });
-  doc.addEventListener("input", function (e) {
-    if (!e.target.closest("#tool")) return;
-    var open = !!doc.querySelector("#answer details[open]");
-    $("rise-now").textContent = $("rise").value + "%";
-    $("answer").innerHTML = marginHtml(margin({ cost: $("cost").value, price: $("price").value, rise: $("rise").value, units: $("units").value }));
-    var d = doc.querySelector("#answer details"); if (d && open) d.open = true;
-  });
-  doc.addEventListener("submit", function (e) { e.preventDefault(); });
   root.addEventListener("popstate", moved);
   root.addEventListener("hashchange", moved);
   function moved() { if (idOf(root.location.hash) !== now) show(root.location.hash, true); }
