@@ -34,13 +34,13 @@ window.PROJECTS = [
   },
   {
     id: "server-access",
-    title: "Automatic server access for students",
+    title: "Automatic software access for students",
     type: "Automation",
     short: "8 to 12 hours saved a quarter.",
     kind: "IT Analyst, University of Denver, 2024-26",
-    problem: "Staff made student server accounts by hand from spreadsheets. Students who joined a course late had to wait.",
+    problem: "Students needed server accounts to use their course software. Staff made each one by hand from spreadsheets, so late joiners had to wait.",
     label: "What I did",
-    did: "Gathered requirements from faculty, developers and IT, so access could come from Banner enrollment data.",
+    did: "Gathered requirements from faculty, developers and IT, so server access could come from Banner enrollment data.",
     result: "8 to 12 hours of manual work removed every quarter, for 200+ students and researchers.",
     shows: "Requirements, process improvement, automation"
   },
