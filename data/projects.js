@@ -33,6 +33,18 @@ window.PROJECTS = [
     ]
   },
   {
+    id: "server-access",
+    title: "Automatic server access for students",
+    type: "Automation",
+    short: "8 to 12 hours saved a quarter.",
+    kind: "IT Analyst, University of Denver, 2024-26",
+    problem: "Staff made student server accounts by hand from spreadsheets. Students who joined a course late had to wait.",
+    label: "What I did",
+    did: "Gathered requirements from faculty, developers and IT, so access could come from Banner enrollment data.",
+    result: "8 to 12 hours of manual work removed every quarter, for 200+ students and researchers.",
+    shows: "Requirements, process improvement, automation"
+  },
+  {
     id: "growth-plan",
     title: "Nonprofit growth roadmap",
     type: "Strategy",
@@ -101,9 +113,9 @@ window.PROJECTS = [
     type: "Planning",
     short: "On budget, costs down 12%.",
     kind: "IT Project Manager Intern, University of Denver, 2022-23",
-    problem: "Four projects and 25+ sponsors, vendors and staff, who all had to work from the same plans.",
-    did: "Flag risks early, keep every step in one shared library, and meet every two weeks.",
-    result: "Backup power, signage and wireless rollouts on budget, with costs down 12%.",
+    problem: "Four projects, including new backup power for two data centers, and 25+ sponsors, vendors and staff.",
+    did: "Flag risks early. I caught a licensing limit that could have cut off campus safety users in a signage upgrade, and reset the rollout.",
+    result: "All four delivered on time and on budget, with costs down 12%.",
     shows: "Project planning, risk tracking, vendor work"
   },
   {
@@ -233,7 +245,7 @@ window.COMPETITIONS = [
    links: #consulting opens the home page with these projects, and
    #projects-consulting opens the list alone. */
 window.VIEWS = [
-  { id: "consulting", label: "Consulting", projects: ["faster-approvals", "growth-plan", "hostess", "insights-to-innovation", "campus-it", "colorado-ai", "data-center-power", "menu-launch"] },
-  { id: "ai-product", label: "AI product", projects: ["colorado-ai", "insights-to-innovation", "data-center-power", "faster-approvals", "campus-it", "growth-plan", "stock-tracker"] },
-  { id: "data", label: "Data", projects: ["data-center-power", "hostess", "faster-approvals", "stock-tracker"] }
+  { id: "consulting", label: "Consulting", projects: ["faster-approvals", "server-access", "growth-plan", "hostess", "insights-to-innovation", "campus-it", "colorado-ai", "data-center-power", "menu-launch"] },
+  { id: "ai-product", label: "AI product", projects: ["colorado-ai", "insights-to-innovation", "data-center-power", "faster-approvals", "server-access", "campus-it", "growth-plan", "stock-tracker"] },
+  { id: "data", label: "Data", projects: ["data-center-power", "hostess", "faster-approvals", "server-access", "stock-tracker"] }
 ];
