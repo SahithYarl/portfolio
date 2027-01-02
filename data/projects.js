@@ -49,7 +49,7 @@ window.PROJECTS = [
     title: "Nonprofit growth roadmap",
     type: "Strategy",
     short: "Three years, board approved.",
-    kind: "MBA Consultant, team of four, with the University of Denver, 2026",
+    kind: "MBA Consultant (pro bono), team of four, with the University of Denver, Sep – Nov 2026",
     problem: "An emergency-preparedness nonprofit needed a plan to grow, and partners to grow with.",
     did: "Map how volunteers join, then score industries to find corporate partners.",
     result: "A three-year roadmap, approved by the founder and full board, with my recommendations in it.",

@@ -20,7 +20,7 @@ window.PROFILE = {
   resultsFrom: "At Clean Harbors",
   /* newest first, one line each */
   jobs: [
-    ["MBA Consultant", "Rocky Mountain Medical Reserve Corps", "2026"],
+    ["MBA Consultant (pro bono)", "Rocky Mountain Medical Reserve Corps", "Sep – Nov 2026"],
     ["IT Analyst", "University of Denver", "Mar 2024 – Jun 2026"],
     ["IT Project Manager Intern", "University of Denver", "Jun 2022 – Aug 2023"],
     ["Data Analyst Intern", "Entitle Media", "Jun – Aug 2023"],
